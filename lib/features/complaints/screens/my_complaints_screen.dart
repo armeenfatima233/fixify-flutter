@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
@@ -52,20 +53,23 @@ class _SearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 46,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      decoration: BoxDecoration(
-        color: AppColors.gray6,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.gray5),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.search_rounded, size: 18, color: AppColors.gray4),
-          const SizedBox(width: 8),
-          Text('Search complaints…', style: AppTextStyles.fieldText.copyWith(color: AppColors.gray4)),
-        ],
+    return GestureDetector(
+      onTap: () => Navigator.of(context).pushNamed(AppRoutes.search),
+      child: Container(
+        height: 46,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(
+          color: AppColors.gray6,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.gray5),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.search_rounded, size: 18, color: AppColors.gray4),
+            const SizedBox(width: 8),
+            Text('Search complaints…', style: AppTextStyles.fieldText.copyWith(color: AppColors.gray4)),
+          ],
+        ),
       ),
     );
   }
@@ -222,61 +226,64 @@ class _ComplaintCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.gray5, width: 1.5),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: AppColors.gray6, borderRadius: BorderRadius.circular(16)),
-            child: Icon(complaint.icon, size: 22, color: AppColors.gray2),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        complaint.category,
-                        style: AppTextStyles.fieldText.copyWith(fontWeight: FontWeight.w800, color: AppColors.gray1),
-                      ),
-                    ),
-                    AppTag(label: complaint.status, color: complaint.statusColor, background: complaint.statusBg),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '${complaint.id} · ${complaint.timeAgo}',
-                  style: AppTextStyles.metaText.copyWith(fontWeight: FontWeight.w600, color: AppColors.primary),
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    AppTag(label: complaint.severity, color: complaint.severityColor),
-                    AppTag(label: 'AI ${complaint.aiConfidence}', color: AppColors.teal),
-                    if (complaint.ratingLabel != null)
-                      AppTag(label: complaint.ratingLabel!, color: complaint.ratingColor!, background: complaint.ratingBg),
-                  ],
-                ),
-              ],
+    return GestureDetector(
+      onTap: () => Navigator.of(context).pushNamed(AppRoutes.complaintDetail),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppColors.gray5, width: 1.5),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: AppColors.gray6, borderRadius: BorderRadius.circular(16)),
+              child: Icon(complaint.icon, size: 22, color: AppColors.gray2),
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          complaint.category,
+                          style: AppTextStyles.fieldText.copyWith(fontWeight: FontWeight.w800, color: AppColors.gray1),
+                        ),
+                      ),
+                      AppTag(label: complaint.status, color: complaint.statusColor, background: complaint.statusBg),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${complaint.id} · ${complaint.timeAgo}',
+                    style: AppTextStyles.metaText.copyWith(fontWeight: FontWeight.w600, color: AppColors.primary),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      AppTag(label: complaint.severity, color: complaint.severityColor),
+                      AppTag(label: 'AI ${complaint.aiConfidence}', color: AppColors.teal),
+                      if (complaint.ratingLabel != null)
+                        AppTag(label: complaint.ratingLabel!, color: complaint.ratingColor!, background: complaint.ratingBg),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

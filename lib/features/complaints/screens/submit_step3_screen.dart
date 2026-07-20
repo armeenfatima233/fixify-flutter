@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
@@ -18,7 +19,10 @@ class SubmitStep3Screen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(title: 'Review & Submit'),
+            AppTopBar(
+              title: 'Review & Submit',
+              onBackPressed: () => navigateBack(context, AppRoutes.submitStep2),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
               child: Column(
@@ -47,19 +51,29 @@ class SubmitStep3Screen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
               child: Row(
                 children: [
-                  const Expanded(
-                    child: AppButton(label: 'Back', outline: true, color: AppColors.gray3, fullWidth: true),
+                  Expanded(
+                    child: AppButton(
+                      label: 'Back',
+                      outline: true,
+                      color: AppColors.gray3,
+                      fullWidth: true,
+                      onPressed: () => navigateBack(context, AppRoutes.submitStep2),
+                    ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     flex: 2,
-                    child: const AppButton(
+                    child: AppButton(
                       label: 'Submit Complaint',
                       fullWidth: true,
-                      gradient: LinearGradient(
+                      gradient: const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [AppColors.primary, AppColors.purple],
+                      ),
+                      onPressed: () => Navigator.of(context).pushNamedAndRemoveUntil(
+                        AppRoutes.submitSuccess,
+                        (route) => route.settings.name == AppRoutes.home,
                       ),
                     ),
                   ),

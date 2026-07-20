@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_button.dart';
@@ -66,10 +67,19 @@ class OnboardingScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
               child: Column(
-                children: const [
-                  AppButton(label: 'Get Started', fullWidth: true),
-                  SizedBox(height: 12),
-                  AppButton(label: 'Sign In to Existing Account', fullWidth: true, outline: true),
+                children: [
+                  AppButton(
+                    label: 'Get Started',
+                    fullWidth: true,
+                    onPressed: () => Navigator.of(context).pushNamed(AppRoutes.signUp),
+                  ),
+                  const SizedBox(height: 12),
+                  AppButton(
+                    label: 'Sign In to Existing Account',
+                    fullWidth: true,
+                    outline: true,
+                    onPressed: () => Navigator.of(context).pushNamed(AppRoutes.login),
+                  ),
                 ],
               ),
             ),

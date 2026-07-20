@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
 import '../../../core/widgets/app_tag.dart';
+import '../../chatbot/widgets/chat_bubble.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -87,8 +89,22 @@ class _GreetingHeader extends StatelessWidget {
             ],
           ),
         ),
+        const _ChatButton(),
+        const SizedBox(width: 10),
         const _NotificationBell(),
       ],
+    );
+  }
+}
+
+class _ChatButton extends StatelessWidget {
+  const _ChatButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => Navigator.of(context).pushNamed(AppRoutes.aiChat),
+      child: const BotAvatar(size: 44, borderRadius: 14, iconSize: 20),
     );
   }
 }
@@ -98,30 +114,33 @@ class _NotificationBell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Container(
-          width: 44,
-          height: 44,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: AppColors.gray6, borderRadius: BorderRadius.circular(14)),
-          child: const Icon(Icons.notifications_rounded, size: 20, color: AppColors.gray2),
-        ),
-        Positioned(
-          top: 8,
-          right: 8,
-          child: Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              color: AppColors.red,
-              shape: BoxShape.circle,
-              border: Border.all(color: Colors.white, width: 2),
+    return GestureDetector(
+      onTap: () => Navigator.of(context).pushNamed(AppRoutes.notifications),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: AppColors.gray6, borderRadius: BorderRadius.circular(14)),
+            child: const Icon(Icons.notifications_rounded, size: 20, color: AppColors.gray2),
+          ),
+          Positioned(
+            top: 8,
+            right: 8,
+            child: Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                color: AppColors.red,
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white, width: 2),
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -131,51 +150,54 @@ class _QuickActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.primary, AppColors.purple],
+    return GestureDetector(
+      onTap: () => Navigator.of(context).pushNamed(AppRoutes.submitStep1),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.primary, AppColors.purple],
+          ),
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(color: AppColors.primary.withValues(alpha: 0x44 / 0xFF), blurRadius: 32, offset: const Offset(0, 10)),
+          ],
         ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(color: AppColors.primary.withValues(alpha: 0x44 / 0xFF), blurRadius: 32, offset: const Offset(0, 10)),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'QUICK ACTION',
-            style: AppTextStyles.metaText.copyWith(color: Colors.white.withValues(alpha: 0.7), fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 4),
-          Text('Report an Issue', style: AppTextStyles.ctaTitle.copyWith(color: Colors.white)),
-          const SizedBox(height: 4),
-          Text(
-            'AI classifies & routes your complaint instantly',
-            style: AppTextStyles.caption.copyWith(color: Colors.white.withValues(alpha: 0.75)),
-          ),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'QUICK ACTION',
+              style: AppTextStyles.metaText.copyWith(color: Colors.white.withValues(alpha: 0.7), fontWeight: FontWeight.w600),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.add_rounded, size: 14, color: Colors.white),
-                const SizedBox(width: 6),
-                Text('New Complaint', style: AppTextStyles.caption.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
-              ],
+            const SizedBox(height: 4),
+            Text('Report an Issue', style: AppTextStyles.ctaTitle.copyWith(color: Colors.white)),
+            const SizedBox(height: 4),
+            Text(
+              'AI classifies & routes your complaint instantly',
+              style: AppTextStyles.caption.copyWith(color: Colors.white.withValues(alpha: 0.75)),
             ),
-          ),
-        ],
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.add_rounded, size: 14, color: Colors.white),
+                  const SizedBox(width: 6),
+                  Text('New Complaint', style: AppTextStyles.caption.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -286,38 +308,41 @@ class _ComplaintItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.gray5),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: AppColors.gray6, borderRadius: BorderRadius.circular(14)),
-            child: Icon(complaint.icon, size: 20, color: AppColors.gray2),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  complaint.category,
-                  style: AppTextStyles.fieldText.copyWith(fontWeight: FontWeight.w700, color: AppColors.gray1),
-                ),
-                Text('${complaint.id} · ${complaint.timeAgo}', style: AppTextStyles.metaText.copyWith(color: AppColors.gray4)),
-              ],
+    return GestureDetector(
+      onTap: () => Navigator.of(context).pushNamed(AppRoutes.complaintDetail),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.gray5),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: AppColors.gray6, borderRadius: BorderRadius.circular(14)),
+              child: Icon(complaint.icon, size: 20, color: AppColors.gray2),
             ),
-          ),
-          AppTag(label: complaint.status, color: complaint.statusColor, background: complaint.statusBg),
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    complaint.category,
+                    style: AppTextStyles.fieldText.copyWith(fontWeight: FontWeight.w700, color: AppColors.gray1),
+                  ),
+                  Text('${complaint.id} · ${complaint.timeAgo}', style: AppTextStyles.metaText.copyWith(color: AppColors.gray4)),
+                ],
+              ),
+            ),
+            AppTag(label: complaint.status, color: complaint.statusColor, background: complaint.statusBg),
+          ],
+        ),
       ),
     );
   }

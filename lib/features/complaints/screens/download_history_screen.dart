@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
@@ -16,7 +17,10 @@ class DownloadHistoryScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(title: 'Complaint History'),
+            AppTopBar(
+              title: 'Complaint History',
+              onBackPressed: () => navigateBack(context, AppRoutes.profile),
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
@@ -18,7 +19,10 @@ class ComplaintDetailScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(title: 'Complaint Detail'),
+            AppTopBar(
+              title: 'Complaint Detail',
+              onBackPressed: () => navigateBack(context, AppRoutes.myComplaints),
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -40,7 +44,11 @@ class ComplaintDetailScreen extends StatelessWidget {
                     for (var i = 0; i < _timelineSteps.length; i++)
                       TimelineRow(step: _timelineSteps[i], isLast: i == _timelineSteps.length - 1),
                     const SizedBox(height: 4),
-                    const AppButton(label: 'Get Status Update', fullWidth: true),
+                    AppButton(
+                      label: 'Get Status Update',
+                      fullWidth: true,
+                      onPressed: () => Navigator.of(context).pushNamed(AppRoutes.feedback),
+                    ),
                     const SizedBox(height: 16),
                   ],
                 ),

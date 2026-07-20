@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
@@ -203,45 +204,50 @@ class _SettingsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: item.danger ? AppColors.red.withValues(alpha: 0x33 / 0xFF) : AppColors.gray5),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 42,
-            height: 42,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: item.color.withValues(alpha: 0x15 / 0xFF),
-              borderRadius: BorderRadius.circular(14),
+    return GestureDetector(
+      onTap: item.label == 'Download History'
+          ? () => Navigator.of(context).pushNamed(AppRoutes.downloadHistory)
+          : null,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: item.danger ? AppColors.red.withValues(alpha: 0x33 / 0xFF) : AppColors.gray5),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: item.color.withValues(alpha: 0x15 / 0xFF),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(item.icon, size: 18, color: item.color),
             ),
-            child: Icon(item.icon, size: 18, color: item.color),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.label,
-                  style: AppTextStyles.fieldText.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: item.danger ? AppColors.red : AppColors.gray1,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.label,
+                    style: AppTextStyles.fieldText.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: item.danger ? AppColors.red : AppColors.gray1,
+                    ),
                   ),
-                ),
-                if (item.subtitle != null)
-                  Text(item.subtitle!, style: AppTextStyles.metaText.copyWith(color: AppColors.gray4)),
-              ],
+                  if (item.subtitle != null)
+                    Text(item.subtitle!, style: AppTextStyles.metaText.copyWith(color: AppColors.gray4)),
+                ],
+              ),
             ),
-          ),
-          if (!item.danger) const Icon(Icons.chevron_right_rounded, size: 18, color: AppColors.gray4),
-        ],
+            if (!item.danger) const Icon(Icons.chevron_right_rounded, size: 18, color: AppColors.gray4),
+          ],
+        ),
       ),
     );
   }

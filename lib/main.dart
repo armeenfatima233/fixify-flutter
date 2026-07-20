@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'core/app_router.dart';
+import 'core/routing.dart';
 import 'core/theme/app_colors.dart';
-import 'features/chatbot/screens/ai_chat_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,7 +17,8 @@ class MyApp extends StatelessWidget {
       title: 'Fixify',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: AppColors.primary, useMaterial3: true),
-      home: const AiChatScreen(),
+      initialRoute: AppRoutes.splash,
+      routes: appRoutes,
     );
   }
 }

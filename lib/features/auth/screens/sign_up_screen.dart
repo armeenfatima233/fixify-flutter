@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_button.dart';
@@ -50,23 +51,32 @@ class SignUpScreen extends StatelessWidget {
                     ),
                     const _SocietySelector(),
                     const _AgreementCheckbox(),
-                    const AppButton(label: 'Create Account', fullWidth: true),
+                    AppButton(
+                      label: 'Create Account',
+                      fullWidth: true,
+                      onPressed: () =>
+                          Navigator.of(context).pushNamedAndRemoveUntil(AppRoutes.home, (route) => false),
+                    ),
                     const SizedBox(height: 12),
                     Center(
-                      child: Text.rich(
-                        TextSpan(
-                          style: AppTextStyles.bodyXs.copyWith(color: AppColors.gray3),
-                          children: [
-                            const TextSpan(text: 'Already have an account? '),
-                            TextSpan(
-                              text: 'Sign In',
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'Already have an account? ',
+                            style: AppTextStyles.bodyXs.copyWith(color: AppColors.gray3),
+                          ),
+                          GestureDetector(
+                            onTap: () => Navigator.of(context).pushNamed(AppRoutes.login),
+                            child: Text(
+                              'Sign In',
                               style: AppTextStyles.bodyXs.copyWith(
                                 color: AppColors.primary,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ],

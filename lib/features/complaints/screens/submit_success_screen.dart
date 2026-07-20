@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_button.dart';
@@ -46,7 +47,11 @@ class SubmitSuccessScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              const AppButton(label: 'View My Complaints', fullWidth: true),
+              AppButton(
+                label: 'View My Complaints',
+                fullWidth: true,
+                onPressed: () => Navigator.of(context).pushReplacementNamed(AppRoutes.myComplaints),
+              ),
             ],
           ),
         ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
@@ -16,7 +17,10 @@ class SearchScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(title: 'Search Complaints'),
+            AppTopBar(
+              title: 'Search Complaints',
+              onBackPressed: () => navigateBack(context, AppRoutes.myComplaints),
+            ),
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 10, 16, 0),
               child: Column(

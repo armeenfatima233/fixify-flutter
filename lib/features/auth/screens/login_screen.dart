@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_button.dart';
@@ -51,24 +52,30 @@ class LoginScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const AppButton(label: 'Sign In', fullWidth: true),
+              AppButton(
+                label: 'Sign In',
+                fullWidth: true,
+                onPressed: () =>
+                    Navigator.of(context).pushNamedAndRemoveUntil(AppRoutes.home, (route) => false),
+              ),
               const SizedBox(height: 16),
               const _OrDivider(),
               const SizedBox(height: 16),
               const _GoogleButton(),
               const Expanded(child: SizedBox()),
               Center(
-                child: Text.rich(
-                  TextSpan(
-                    style: AppTextStyles.bodyXs.copyWith(color: AppColors.gray3),
-                    children: [
-                      const TextSpan(text: 'New resident? '),
-                      TextSpan(
-                        text: 'Create Account',
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('New resident? ', style: AppTextStyles.bodyXs.copyWith(color: AppColors.gray3)),
+                    GestureDetector(
+                      onTap: () => Navigator.of(context).pushNamed(AppRoutes.signUp),
+                      child: Text(
+                        'Create Account',
                         style: AppTextStyles.bodyXs.copyWith(color: AppColors.primary, fontWeight: FontWeight.w600),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ],

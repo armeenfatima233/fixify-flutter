@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
@@ -7,8 +8,15 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_tag.dart';
 import '../../../core/widgets/app_top_bar.dart';
 
-class FeedbackScreen extends StatelessWidget {
+class FeedbackScreen extends StatefulWidget {
   const FeedbackScreen({super.key});
+
+  @override
+  State<FeedbackScreen> createState() => _FeedbackScreenState();
+}
+
+class _FeedbackScreenState extends State<FeedbackScreen> {
+  int _rating = 4;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +25,10 @@ class FeedbackScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(title: 'Rate Resolution'),
+            AppTopBar(
+              title: 'Rate Resolution',
+              onBackPressed: () => navigateBack(context, AppRoutes.myComplaints),
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
@@ -36,7 +47,7 @@ class FeedbackScreen extends StatelessWidget {
                     const SizedBox(height: 20),
                     const _ComplaintRefCard(),
                     const SizedBox(height: 24),
-                    const _StarRatingSection(),
+                    _StarRatingSection(rating: _rating, onRate: (rating) => setState(() => _rating = rating)),
                     const SizedBox(height: 24),
                     const _UppercaseLabel('ADD COMMENT (OPTIONAL)'),
                     const SizedBox(height: 8),
@@ -46,14 +57,15 @@ class FeedbackScreen extends StatelessWidget {
                     const SizedBox(height: 10),
                     const _QuickTagsRow(),
                     const SizedBox(height: 24),
-                    const AppButton(
+                    AppButton(
                       label: 'Submit Feedback',
                       fullWidth: true,
-                      gradient: LinearGradient(
+                      gradient: const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [AppColors.primary, AppColors.purple],
                       ),
+                      onPressed: () => Navigator.of(context).pushReplacementNamed(AppRoutes.myComplaints),
                     ),
                   ],
                 ),
@@ -117,8 +129,13 @@ class _ComplaintRefCard extends StatelessWidget {
   }
 }
 
+const _ratingLabels = ['Poor', 'Fair', 'Average', 'Good', 'Excellent'];
+
 class _StarRatingSection extends StatelessWidget {
-  const _StarRatingSection();
+  const _StarRatingSection({required this.rating, required this.onRate});
+
+  final int rating;
+  final ValueChanged<int> onRate;
 
   @override
   Widget build(BuildContext context) {
@@ -134,19 +151,25 @@ class _StarRatingSection extends StatelessWidget {
             children: [
               for (var i = 1; i <= 5; i++) ...[
                 if (i > 1) const SizedBox(width: 8),
-                Icon(
-                  Icons.star_rounded,
-                  size: 44,
-                  color: i <= 4 ? AppColors.amber : AppColors.gray5,
-                  shadows: i <= 4
-                      ? [Shadow(color: AppColors.amber.withValues(alpha: 0x66 / 0xFF), blurRadius: 6)]
-                      : null,
+                GestureDetector(
+                  onTap: () => onRate(i),
+                  child: Icon(
+                    Icons.star_rounded,
+                    size: 44,
+                    color: i <= rating ? AppColors.amber : AppColors.gray5,
+                    shadows: i <= rating
+                        ? [Shadow(color: AppColors.amber.withValues(alpha: 0x66 / 0xFF), blurRadius: 6)]
+                        : null,
+                  ),
                 ),
               ],
             ],
           ),
           const SizedBox(height: 10),
-          Text('Good · 4 Stars', style: AppTextStyles.topBarTitle.copyWith(fontWeight: FontWeight.w800, color: AppColors.amber)),
+          Text(
+            '${_ratingLabels[rating - 1]} · $rating Star${rating == 1 ? '' : 's'}',
+            style: AppTextStyles.topBarTitle.copyWith(fontWeight: FontWeight.w800, color: AppColors.amber),
+          ),
         ],
       ),
     );

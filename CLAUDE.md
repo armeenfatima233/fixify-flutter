@@ -66,8 +66,7 @@ Text styles (sizes/weights) belong alongside colors in `lib/core/theme/` as the 
 11. Feedback & Rating
 12. Search Results
 13. Download History
-
-
 14. Profile
-
 16. AI Chatbot
+
+

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
@@ -18,7 +19,10 @@ class SubmitStep2Screen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(title: 'Add Details'),
+            AppTopBar(
+              title: 'Add Details',
+              onBackPressed: () => navigateBack(context, AppRoutes.submitStep1),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
               child: Column(
@@ -57,11 +61,24 @@ class SubmitStep2Screen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
               child: Row(
                 children: [
-                  const Expanded(
-                    child: AppButton(label: 'Back', outline: true, color: AppColors.gray3, fullWidth: true),
+                  Expanded(
+                    child: AppButton(
+                      label: 'Back',
+                      outline: true,
+                      color: AppColors.gray3,
+                      fullWidth: true,
+                      onPressed: () => navigateBack(context, AppRoutes.submitStep1),
+                    ),
                   ),
                   const SizedBox(width: 10),
-                  const Expanded(flex: 2, child: AppButton(label: 'Continue →', fullWidth: true)),
+                  Expanded(
+                    flex: 2,
+                    child: AppButton(
+                      label: 'Continue →',
+                      fullWidth: true,
+                      onPressed: () => Navigator.of(context).pushNamed(AppRoutes.submitStep3),
+                    ),
+                  ),
                 ],
               ),
             ),

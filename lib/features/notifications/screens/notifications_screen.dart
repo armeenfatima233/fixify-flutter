@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_bottom_nav.dart';
@@ -15,7 +16,11 @@ class NotificationsScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(title: 'Notifications', showBack: false, action: 'Mark all'),
+            AppTopBar(
+              title: 'Notifications',
+              action: 'Mark all',
+              onBackPressed: () => navigateBack(context, AppRoutes.home),
+            ),
             Expanded(
               child: ListView.builder(
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
